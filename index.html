@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en"
+  ><head
+    ><meta charset="utf-8" /><meta name="author" content="vbqu" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    /><meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src blob: data:"
+    /><title>TintTuner</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #17232b;
+        --ac: #f7b0cb;
+        margin: 0;
+        color: var(--ink);
+        font: 16px/1.5 system-ui;
+        background: #f6f6f2;
+      }
+      main {
+        width: min(1100px, 93%);
+        margin: auto;
+      }
+      header,
+      footer,
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 24px 0;
+      }
+      header {
+        border-bottom: 1px solid #d5dad8;
+        font-size: 21px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+      }
+      b {
+        background: var(--ac);
+        display: inline-block;
+        text-align: center;
+        border-radius: 10px;
+        font: 700 19px/40px monospace;
+        min-width: 40px;
+        margin-right: 10px;
+      }
+      small,
+      footer,
+      p {
+        color: #56636a;
+        font-weight: 400;
+        letter-spacing: normal;
+      }
+      small,
+      footer {
+        font-size: 14px;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 58px);
+        letter-spacing: -0.055em;
+        line-height: 1.04;
+        margin: 40px 0 12px;
+      }
+      p {
+        margin: 0 0 28px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      article {
+        min-width: 0;
+        background: white;
+        border-radius: 18px;
+        padding: 24px;
+        border: 1px solid #dfe1dd;
+      }
+      article:last-child {
+        background: var(--ink);
+        color: white;
+      }
+      article:last-child small {
+        color: #c6d1d6;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.4px;
+        margin: 0 0 16px;
+      }
+      .line {
+        justify-content: space-between;
+        margin: 12px 0;
+      }
+      input,
+      select,
+      button,
+      textarea {
+        color: inherit;
+        background: transparent;
+        font: inherit;
+        border: 1px solid #bcc6c9;
+        padding: 10px 12px;
+        max-width: 100%;
+        border-radius: 8px;
+        min-width: 0;
+      }
+      button {
+        cursor: pointer;
+        background: var(--ac);
+        color: #152329;
+        font-size: 14px;
+        font-weight: 650;
+        border-color: transparent;
+      }
+      button:hover {
+        filter: brightness(0.93);
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      textarea {
+        width: 100%;
+        height: 280px;
+        resize: vertical;
+        display: block;
+        white-space: pre;
+        tab-size: 3;
+      }
+      textarea,
+      code {
+        font:
+          14px/1.65 ui-monospace,
+          monospace;
+      }
+      textarea[readonly] {
+        background: #0d1920;
+        border-color: #37454f;
+        color: var(--ac);
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      label input:not([type="checkbox"]),
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        font-weight: 400;
+      }
+      .big {
+        font-size: clamp(30px, 4vw, 47px);
+        font-weight: 750;
+        letter-spacing: -0.05em;
+        color: var(--ac);
+      }
+      #status {
+        color: #96341b;
+        overflow-wrap: anywhere;
+      }
+      #status:not(:empty) {
+        padding: 12px 0;
+      }
+      canvas {
+        width: 100%;
+        max-height: 300px;
+        object-fit: contain;
+      }
+      @media (max-width: 780px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding: 16px;
+        }
+        header {
+          font-size: 18px;
+        }
+        h1 {
+          margin-top: 28px;
+        }
+        textarea {
+          height: 210px;
+        }
+      }
+    </style></head
+  >
+  <body
+    ><main
+      ><header
+        ><span><b>Aa</b>TintTuner</span
+        ><small>● &nbsp; Offline workspace</small></header
+      >
+      <h1>Make every word readable.</h1
+      ><p
+        >Check a color pair and find a passing text shade while keeping the
+        background fixed.</p
+      >
+      <div class="grid"
+        ><article
+          ><h2>Color pair</h2
+          ><div
+            id="preview"
+            style="
+              border-radius: 14px;
+              padding: 32px 22px;
+              overflow-wrap: anywhere;
+            "
+            ><strong style="font-size: 30px; letter-spacing: -1px"
+              >The quick brown fox</strong
+            ><br />Over the lazy dog. 0123456789</div
+          >
+          <div class="line"
+            ><label style="flex: 1"
+              >Text<input id="fg" value="#AD5486" maxlength="7" /></label
+            ><input
+              aria-label="Pick text"
+              type="color"
+              id="f"
+              style="height: 44px; padding: 3px"
+          /></div>
+          <div class="line"
+            ><label style="flex: 1"
+              >Background<input id="bg" value="#FFF2DC" maxlength="7" /></label
+            ><input
+              aria-label="Pick background"
+              type="color"
+              id="b"
+              style="height: 44px; padding: 3px"
+          /></div>
+          <button id="swap">Swap colors</button></article
+        >
+        <article
+          ><h2>Contrast ratio</h2><div class="big" id="ratio"></div
+          ><div id="checks"></div><button id="fix"></button
+          ><label>CSS variables</label
+          ><textarea
+            id="out"
+            readonly
+            aria-label="Output"
+            spellcheck="false"
+          ></textarea
+          ><div class="line"
+            ><button id="copy">Copy</button
+            ><button id="save">Download .css</button></div
+          ></article
+        ></div
+      ><div role="status" id="status"></div>
+      <footer
+        ><span>TintTuner &nbsp; / &nbsp; by vbqu</span
+        ><span>Local processing · MIT license</span></footer
+      ></main
+    >
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      function notice(message = "") {
+        $("status").textContent = message;
+      }
+      function download(blob, name) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      }
+      if ($("out")) {
+        $("copy").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText($("out").value);
+            notice("Copied.");
+          } catch {
+            $("out").select();
+            notice("Press Ctrl+C or Command+C to copy.");
+          }
+        };
+        $("save").onclick = () =>
+          download(
+            new Blob([$("out").value], { type: "text/plain;charset=utf-8" }),
+            "colors.css",
+          );
+      }
+      function output(value) {
+        $("out").value = value;
+        $("save").disabled = $("copy").disabled = !value;
+      }
+      $("out").style.height = "118px";
+      function lum(rgb) {
+        const v = rgb
+          .map((n) => n / 255)
+          .map((n) =>
+            n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4,
+          );
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+      }
+      function contrast(a, b) {
+        const x = lum(a),
+          y = lum(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+      }
+      const rgb = (h) =>
+        h
+          .slice(1)
+          .match(/../g)
+          .map((v) => parseInt(v, 16));
+      const hex = (v) =>
+        "#" +
+        v
+          .map((x) => x.toString(16).padStart(2, "0"))
+          .join("")
+          .toUpperCase();
+      function run() {
+        notice();
+        $("checks").replaceChildren();
+        $("fix").hidden = true;
+        const a = $("fg").value,
+          b = $("bg").value;
+        if (![a, b].every((x) => /^#[0-9a-f]{6}$/i.test(x))) {
+          notice("Enter two #RRGGBB colors.");
+          output("");
+          $("ratio").textContent = "—";
+          $("preview").style.visibility = "hidden";
+          return;
+        }
+        $("f").value = a;
+        $("b").value = b;
+        Object.assign($("preview").style, {
+          color: a,
+          background: b,
+          visibility: "visible",
+        });
+        const x = rgb(a),
+          y = rgb(b),
+          r = contrast(x, y);
+        $("ratio").textContent =
+          (Math.floor(r * 100) / 100).toFixed(2) + " : 1";
+        for (const [text, min] of [
+          ["AA · large text", 3],
+          ["AA · normal text", 4.5],
+          ["AAA · normal text", 7],
+        ]) {
+          const row = document.createElement("div"),
+            status = document.createElement("strong");
+          row.className = "line";
+          row.textContent = text;
+          status.textContent = r >= min ? "Pass" : "Fail";
+          row.append(status);
+          $("checks").append(row);
+        }
+        if (r < 4.5) {
+          let best,
+            dist = Infinity;
+          for (const target of [0, 255])
+            for (let i = 1; i <= 255; i++) {
+              const c = x.map((v) => Math.round(v + ((target - v) * i) / 255));
+              if (contrast(c, y) >= 4.5) {
+                const d = c.reduce((n, v, j) => n + (v - x[j]) ** 2, 0);
+                if (d < dist) {
+                  best = c;
+                  dist = d;
+                }
+                break;
+              }
+            }
+          $("fix").hidden = false;
+          $("fix").textContent = "Apply AA text " + hex(best);
+          $("fix").onclick = () => {
+            $("fg").value = hex(best);
+            run();
+          };
+        }
+        output(":root {\n  --text: " + a + ";\n  --surface: " + b + ";\n}");
+      }
+      $("swap").onclick = () => {
+        const v = $("fg").value;
+        $("fg").value = $("bg").value;
+        $("bg").value = v;
+        run();
+      };
+      for (const [id, picker] of [
+        ["fg", "f"],
+        ["bg", "b"],
+      ]) {
+        $(id).oninput = run;
+        $(picker).oninput = () => {
+          $(id).value = $(picker).value;
+          run();
+        };
+      }
+      run();
+    </script></body
+  ></html
+>
