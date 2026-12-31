@@ -1,8 +1,8 @@
-# TintTuner
+# Color Contrast Checker · TintTuner
 
 **Make every word readable.** Check a color pair and find a passing text shade while keeping the background fixed.
 
-[Download ZIP](https://github.com/vbqu/TintTuner/archive/refs/heads/main.zip) · [MIT](LICENSE) · Built by [vbqu](https://github.com/vbqu)
+[Download ZIP](https://github.com/vbqu/color-contrast-checker/archive/refs/heads/main.zip) · [MIT](LICENSE) · Built by [vbqu](https://github.com/vbqu)
 
 ![TintTuner in a Chromium browser](preview.png)
 
